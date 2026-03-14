@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIKRA STORE - AliExpress Clone</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Login Page -->
+    <section id="login-page" class="page active login-bg">
+        <div class="glass-container">
+            <h1 class="brand-logo"><i class="fa-solid fa-cart-shopping"></i> THIKRA STORE</h1>
+            <p class="subtitle">Welcome back. Please login to continue.</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login to your account</button>
+            </form>
+            <div class="spacer"></div>
+            <p class="text-small">Demo Login: Just click login!</p>
+        </div>
+    </section>
+
+    <!-- Main App Container -->
+    <div id="main-app" class="hidden">
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand" onclick="navigateTo('home')">
+                    <i class="fa-solid fa-cart-shopping"></i> THIKRA STORE
+                </div>
+
+                <div class="nav-search">
+                    <input type="text" placeholder="Search products...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="nav-links desktop-only">
+                    <a href="#home" onclick="navigateTo('home')">Home</a>
+                    <!-- Categories Dropdown -->
+                    <div class="nav-dropdown">
+                        <a class="nav-dropdown-trigger"><i class="fa-solid fa-th-large"></i> Categories <i class="fa-solid fa-chevron-down" style="font-size:0.7rem"></i></a>
+                        <div class="nav-dropdown-menu">
+                            <div class="nav-dropdown-grid">
+                                <a onclick="openCategory('electronics')"><i class="fa-solid fa-bolt"></i> Electronics</a>
+                                <a onclick="openCategory('fashion')"><i class="fa-solid fa-shirt"></i> Fashion</a>
+                                <a onclick="openCategory('home_kitchen')"><i class="fa-solid fa-house-chimney"></i> Home &amp; Kitchen</a>
+                                <a onclick="openCategory('beauty')"><i class="fa-solid fa-spa"></i> Beauty &amp; Care</a>
+                                <a onclick="openCategory('sports')"><i class="fa-solid fa-dumbbell"></i> Sports &amp; Fitness</a>
+                                <a onclick="openCategory('books')"><i class="fa-solid fa-book-open"></i> Books &amp; Stationery</a>
+                                <a onclick="openCategory('toys')"><i class="fa-solid fa-puzzle-piece"></i> Toys &amp; Games</a>
+                                <a onclick="openCategory('automotive')"><i class="fa-solid fa-car"></i> Automotive</a>
+                                <a onclick="openCategory('health')"><i class="fa-solid fa-heart-pulse"></i> Health &amp; Wellness</a>
+                                <a onclick="openCategory('grocery')"><i class="fa-solid fa-basket-shopping"></i> Grocery &amp; Food</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#settings" onclick="navigateTo('settings')"><i class="fa-solid fa-gear"></i> Settings</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="cart-icon" onclick="navigateTo('checkout')">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <button id="logout-btn" class="btn-outline">Logout</button>
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+            </div>
+            <!-- Mobile Menu Dropdown -->
+            <div class="mobile-menu">
+                <a onclick="navigateTo('home')"><i class="fa-solid fa-house"></i> Home</a>
+                <a onclick="openCategory('electronics')"><i class="fa-solid fa-bolt"></i> Electronics</a>
+                <a onclick="openCategory('fashion')"><i class="fa-solid fa-shirt"></i> Fashion</a>
+                <a onclick="openCategory('home_kitchen')"><i class="fa-solid fa-house-chimney"></i> Home &amp; Kitchen</a>
+                <a onclick="openCategory('beauty')"><i class="fa-solid fa-spa"></i> Beauty &amp; Care</a>
+                <a onclick="openCategory('sports')"><i class="fa-solid fa-dumbbell"></i> Sports &amp; Fitness</a>
+                <a onclick="openCategory('books')"><i class="fa-solid fa-book-open"></i> Books &amp; Stationery</a>
+                <a onclick="openCategory('toys')"><i class="fa-solid fa-puzzle-piece"></i> Toys &amp; Games</a>
+                <a onclick="openCategory('automotive')"><i class="fa-solid fa-car"></i> Automotive</a>
+                <a onclick="openCategory('health')"><i class="fa-solid fa-heart-pulse"></i> Health &amp; Wellness</a>
+                <a onclick="openCategory('grocery')"><i class="fa-solid fa-basket-shopping"></i> Grocery &amp; Food</a>
+                <a onclick="navigateTo('settings')"><i class="fa-solid fa-gear"></i> Settings</a>
+            </div>
+        </nav>
+
+        <!-- Dynamic Content Area -->
+        <main class="content-wrapper">
+
+            <!-- Home Page -->
+            <section id="home" class="page">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Smarter Shopping, Better Living!</h1>
+                        <p>Explore millions of products across all categories with unbeatable prices.</p>
+                        <button class="btn-primary btn-large" onclick="navigateTo('furniture')">Shop Now</button>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Trending Categories</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="navigateTo('computers')">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80"
+                            alt="Computers">
+                        <h3>Computers & Tech</h3>
+                    </div>
+                    <div class="category-card" onclick="navigateTo('mobiles')">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80"
+                            alt="Mobiles">
+                        <h3>Mobiles & Tablets</h3>
+                    </div>
+                    <div class="category-card" onclick="navigateTo('furniture')">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=500&q=80"
+                            alt="Furniture">
+                        <h3>Home Furniture</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Furniture Page -->
+            <section id="furniture" class="page hidden">
+                <h2 class="section-title">Home Furniture</h2>
+                <p class="section-subtitle">Comfort and style for your home</p>
+                <div class="product-grid" id="furniture-grid">
+                    <!-- Products injected by JS -->
+                </div>
+            </section>
+
+            <!-- Computers Page -->
+            <section id="computers" class="page hidden">
+                <h2 class="section-title">Computers & Accessories</h2>
+                <div class="subcategory-tabs">
+                    <button class="tab-btn active" onclick="filterProducts('computers', 'all', this)">All</button>
+                    <button class="tab-btn" onclick="filterProducts('computers', 'laptops', this)">Laptops</button>
+                    <button class="tab-btn" onclick="filterProducts('computers', 'desktops', this)">Desktops</button>
+                    <button class="tab-btn"
+                        onclick="filterProducts('computers', 'accessories', this)">Accessories</button>
+                    <button class="tab-btn" onclick="filterProducts('computers', 'tablets', this)">Tablets</button>
+                    <button class="tab-btn"
+                        onclick="filterProducts('computers', 'components', this)">Components</button>
+                </div>
+                <div class="product-grid" id="computers-grid">
+                    <!-- Products injected by JS -->
+                </div>
+            </section>
+
+            <!-- Mobiles Page -->
+            <section id="mobiles" class="page hidden">
+                <h2 class="section-title">Mobile Phones</h2>
+                <div class="subcategory-tabs">
+                    <button class="tab-btn active" onclick="filterProducts('mobiles', 'all', this)">All</button>
+                    <button class="tab-btn" onclick="filterProducts('mobiles', 'ios', this)">Apple iOS</button>
+                    <button class="tab-btn" onclick="filterProducts('mobiles', 'android', this)">Android</button>
+                    <button class="tab-btn"
+                        onclick="filterProducts('mobiles', 'accessories', this)">Accessories</button>
+                    <button class="tab-btn"
+                        onclick="filterProducts('mobiles', 'renewed', this)">Renewed/Refurbished</button>
+                </div>
+                <div class="product-grid" id="mobiles-grid">
+                    <!-- Products injected by JS -->
+                </div>
+            </section>
+
+            <!-- Checkout Page -->
+            <section id="checkout" class="page hidden">
+                <h2 class="section-title">Checkout</h2>
+                <div class="checkout-container">
+                    <form id="checkout-form">
+                        <h3>Shipping & Contact Details</h3>
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="checkout-name" placeholder="Full Name" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" id="checkout-email" placeholder="Gmail Address" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="checkout-phone" placeholder="Phone Number" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <input type="text" id="checkout-address" placeholder="Shipping Address" required>
+                            </div>
+                        </div>
+
+                        <div class="checkout-summary mt-2"
+                            style="background: var(--light-bg); padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+                            <h3>Order Summary</h3>
+                            <div id="checkout-item-list" style="margin: 15px 0; max-height: 300px; overflow-y: auto;">
+                                <!-- Purchased items will explicitly appear here -->
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-bottom: 0; padding-top: 15px; border-top: 1px solid var(--border);">
+                                <span>Total Items: <span id="checkout-total-items">0</span></span>
+                                <span>Total Price: $<span id="checkout-total-price">0.00</span></span>
+                            </div>
+                        </div>
+
+                        <h3 class="mt-2">Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="payment-card">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <div class="payment-content">
+                                    <i class="fa-solid fa-truck-fast"></i>
+                                    <span>Cash on Delivery (COD)</span>
+                                </div>
+                            </label>
+                            <label class="payment-card">
+                                <input type="radio" name="payment" value="atm">
+                                <div class="payment-content">
+                                    <i class="fa-regular fa-credit-card"></i>
+                                    <span>ATM Card Payment</span>
+                                </div>
+                            </label>
+                            <label class="payment-card">
+                                <input type="radio" name="payment" value="cash-collection">
+                                <div class="payment-content">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <span>Cash Collection</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Card Details (Hidden by Default) -->
+                        <div id="card-details" class="hidden mt-2" style="margin-bottom: 25px;">
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <i class="fa-regular fa-credit-card"></i>
+                                    <input type="text" placeholder="Card Number (e.g. 1234 5678 9101 1121)"
+                                        maxlength="19">
+                                </div>
+                                <div class="input-group" style="display: flex; gap: 10px;">
+                                    <input type="text" placeholder="MM/YY" style="width: 50%; padding-left: 15px;">
+                                    <input type="text" placeholder="CVC" style="width: 50%; padding-left: 15px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large w-full mt-2">Complete Purchase</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Thank You Page -->
+            <section id="thank-you" class="page hidden">
+                <div class="success-container">
+                    <i class="fa-solid fa-circle-check success-icon"></i>
+                    <h2>Thank You for Your Order!</h2>
+                    <p>Your payment/order request has been successfully processed.</p>
+                    <p class="order-details-text">We've sent a confirmation email to your Gmail address with your order
+                        details and tracking information.</p>
+
+                    <button class="btn-primary mt-2" onclick="resetAndGoHome()">Continue Shopping</button>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings" class="page hidden">
+                <h2 class="section-title"><i class="fa-solid fa-gear"></i> Account Settings</h2>
+                <div class="settings-wrapper">
+                    <aside class="settings-sidebar">
+                        <button class="settings-tab-btn active" onclick="switchSettingsTab('profile', this)">
+                            <i class="fa-solid fa-user-gear"></i> Profile
+                        </button>
+                        <button class="settings-tab-btn" onclick="switchSettingsTab('shipping', this)">
+                            <i class="fa-solid fa-map-location-dot"></i> Shipping Addresses
+                        </button>
+                        <button class="settings-tab-btn" onclick="switchSettingsTab('payment', this)">
+                            <i class="fa-solid fa-credit-card"></i> Payment Methods
+                        </button>
+                        <button class="settings-tab-btn" onclick="switchSettingsTab('privacy', this)">
+                            <i class="fa-solid fa-shield-halved"></i> Privacy & Security
+                        </button>
+                        <button class="settings-tab-btn" onclick="switchSettingsTab('notifications', this)">
+                            <i class="fa-solid fa-bell"></i> Notifications
+                        </button>
+                        <button class="settings-tab-btn" onclick="switchSettingsTab('preferences', this)">
+                            <i class="fa-solid fa-sliders"></i> App Preferences
+                        </button>
+                    </aside>
+
+                    <div class="settings-content">
+                        <!-- Profile Section -->
+                        <div id="settings-profile" class="settings-pane active">
+                            <h3>Personal Information</h3>
+                            <div class="settings-form-grid">
+                                <div class="input-group">
+                                    <label>First Name</label>
+                                    <input type="text" value="Thikra" placeholder="First Name">
+                                </div>
+                                <div class="input-group">
+                                    <label>Last Name</label>
+                                    <input type="text" value="Customer" placeholder="Last Name">
+                                </div>
+                                <div class="input-group">
+                                    <label>Email Address</label>
+                                    <input type="email" value="demo@thikra.com" placeholder="Email">
+                                </div>
+                                <div class="input-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" value="+1 (555) 000-0000" placeholder="Phone">
+                                </div>
+                                <div class="input-group full-width">
+                                    <label>Short Bio</label>
+                                    <textarea
+                                        placeholder="Tell us about yourself...">Passionate about modern tech and home decor.</textarea>
+                                </div>
+                            </div>
+                            <button class="btn-primary mt-1" onclick="saveSettings()">Save Changes</button>
+                        </div>
+
+                        <!-- Shipping Section -->
+                        <div id="settings-shipping" class="settings-pane hidden">
+                            <h3>Manage Addresses</h3>
+                            <div class="address-list">
+                                <div class="address-item">
+                                    <div class="address-info">
+                                        <strong>Default Home</strong>
+                                        <p>123 Forest St, Nature Hills, NH 94105</p>
+                                    </div>
+                                    <div class="address-actions">
+                                        <button class="btn-text">Edit</button>
+                                        <button class="btn-text danger">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-outline mt-1"><i class="fa-solid fa-plus"></i> Add New Address</button>
+                        </div>
+
+                        <!-- Payment Section -->
+                        <div id="settings-payment" class="settings-pane hidden">
+                            <h3>My Payment Cards</h3>
+                            <div class="card-list">
+                                <div class="payment-card-item">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <div class="card-info">
+                                        <strong>Visa ending in 4242</strong>
+                                        <p>Expires 12/26</p>
+                                    </div>
+                                    <button class="btn-text danger">Remove</button>
+                                </div>
+                            </div>
+                            <button class="btn-outline mt-1"><i class="fa-solid fa-plus"></i> Link New Card</button>
+                        </div>
+
+                        <!-- Privacy Section -->
+                        <div id="settings-privacy" class="settings-pane hidden">
+                            <h3>Security Settings</h3>
+                            <div class="toggle-group">
+                                <div class="toggle-item">
+                                    <span>Two-Factor Authentication</span>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <span>Privacy Mode (Hide profile)</span>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <button class="btn-outline mt-1">Change Password</button>
+                        </div>
+
+                        <!-- Notifications Section -->
+                        <div id="settings-notifications" class="settings-pane hidden">
+                            <h3>Notification Preferences</h3>
+                            <div class="toggle-group">
+                                <div class="toggle-item">
+                                    <span>Order Updates</span>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <span>Newsletter & Promos</span>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <span>Price Drop Alerts</span>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Section -->
+                        <div id="settings-preferences" class="settings-pane hidden">
+                            <h3>Display & Region</h3>
+                            <div class="settings-form-grid">
+                                <div class="input-group">
+                                    <label>Currency</label>
+                                    <select>
+                                        <option>USD ($)</option>
+                                        <option>EUR (€)</option>
+                                        <option>GBP (£)</option>
+                                        </label>
+                                </div>
+                                <div class="input-group">
+                                    <label>Language</label>
+                                    <select>
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                        </label>
+                                </div>
+                                <div class="toggle-item full-width mt-1">
+                                    <span>Dark Theme Optimization</span>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--       CATEGORY NAVIGATION PAGE             -->
+            <!-- ═══════════════════════════════════════════ -->
+            <section id="category-page" class="page hidden">
+
+                <!-- Breadcrumb -->
+                <nav class="cat-breadcrumb" id="cat-breadcrumb">
+                    <span onclick="navigateTo('home')" class="crumb-link"><i class="fa-solid fa-house"></i> Home</span>
+                    <i class="fa-solid fa-chevron-right crumb-sep"></i>
+                    <span id="crumb-cat" class="crumb-link crumb-active">Category</span>
+                    <span id="crumb-subcat-wrap" class="hidden">
+                        <i class="fa-solid fa-chevron-right crumb-sep"></i>
+                        <span id="crumb-subcat" class="crumb-current"></span>
+                    </span>
+                </nav>
+
+                <!-- Category Hero Banner -->
+                <div class="cat-hero" id="cat-hero">
+                    <div class="cat-hero-overlay"></div>
+                    <div class="cat-hero-content">
+                        <div class="cat-hero-icon" id="cat-hero-icon"></div>
+                        <h1 id="cat-hero-title">Category</h1>
+                        <p id="cat-hero-desc">Explore our wide selection</p>
+                    </div>
+                </div>
+
+                <!-- Subcategory Filter Chips -->
+                <div class="cat-subcat-bar">
+                    <div class="cat-subcat-chips" id="cat-subcat-chips">
+                        <!-- Chips injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Results Bar -->
+                <div class="cat-results-bar">
+                    <span id="cat-results-count" class="cat-results-text">0 products found</span>
+                    <div class="cat-sort-wrap">
+                        <label>Sort by:</label>
+                        <select id="cat-sort-select" onchange="sortCategoryProducts(this.value)">
+                            <option value="default">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name-az">Name: A–Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Output Grid -->
+                <div class="product-grid" id="category-product-grid">
+                    <!-- Products injected by JS -->
+                </div>
+
+            </section>
+
+            <!-- Download App Section -->
+            <section id="download-app" class="download-section">
+                <div class="download-container">
+                    <div class="download-text">
+                        <h2>Download the THIKRA App</h2>
+                        <p>Get exclusive offers, track orders in real-time, and enjoy a faster shopping experience.</p>
+                        <div class="store-buttons">
+                            <button class="store-btn"><i class="fa-brands fa-apple"></i> App Store</button>
+                            <button class="store-btn"><i class="fa-brands fa-google-play"></i> Google Play</button>
+                        </div>
+                    </div>
+                    <div class="download-qr">
+                        <div class="qr-placeholder">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Scan to Download</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2026 THIKRA STORE SPA. All rights reserved.</p>
+                <p>Designed with ❤️ for a modern web experience.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
+
+</html>
